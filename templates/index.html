@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP6 - Gestion des personnes</title>
+    {# Les fichiers CSS/JS/images sont dans le dossier "static" (slide 115). #}
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="conteneur">
+
+    {# Espace vide en haut, comme dans la capture de l'énoncé (slide 6). #}
+    <div id="barre-haut"></div>
+
+    {# Tableau généré dynamiquement à partir de la liste "persons" (slides 65, 66 et 136 à 140). #}
+    {# Ceci n'est pas du code Python, mais un template Jinja (slide 140). #}
+    <table id="tableau">
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Points</th>
+            </tr>
+        </thead>
+        <tbody>
+            {# Boucle Jinja : autant de lignes <tr> que de personnes (slides 65 et 138). #}
+            {% for p in persons %}
+            <tr>
+                {# loop.index calcule le numéro dynamiquement (commence à 1). #}
+                <td>{{ loop.index }}</td>
+                {# Double accolades pour afficher les valeurs envoyées par app.py (slides 128 et 140). #}
+                <td>{{ p.nom }}</td>
+                <td>{{ p.prenom }}</td>
+                <td>{{ p.points }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {# Espace résumé : valeurs passées par render_template (slides 126 et 128). #}
+    <div id="resume">
+        <span id="nbLignes">{{ lignes }} ligne(s)</span>
+        <span id="totalPoints">Total point(s)= {{ points }}</span>
+    </div>
+
+    {# Boutons de contrôle : chaque lien appelle une route (slides 105 à 108). #}
+    <div id="controles">
+        <a class="btn btn-console" href="/dataJson">Console Tableau</a>
+        <a class="btn btn-supprimer" href="/formDelete">Supprimer</a>
+        <a class="btn btn-ajouter" href="/formAdd">Ajouter</a>
+    </div>
+
+</div>
+</body>
+</html>

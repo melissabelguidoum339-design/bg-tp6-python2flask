@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP6 - Données JSON</title>
+    {# Fichier CSS situé dans le dossier "static" (slide 115). #}
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="conteneur formulaire">
+
+    {# JSON (persons, lignes, points) généré dans app.py (slide 33)
+       et affiché avec les doubles accolades Jinja (slides 128 et 134). #}
+    <div id="json">{{ texte_json }}</div>
+
+    {# Bouton Retour : retour à la route "/" (slides 105 à 108). #}
+    <a class="btn btn-bleu" href="/">Retour</a>
+
+</div>
+</body>
+</html>

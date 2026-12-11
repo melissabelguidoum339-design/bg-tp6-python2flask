@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP6 - Supprimer une personne</title>
+    {# Fichier CSS situé dans le dossier "static" (slide 115). #}
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="conteneur formulaire">
+
+    {# Formulaire envoyé vers la route /deletePerson avec POST (slides 121, 131 et 132). #}
+    <form action="/deletePerson" method="post" id="formDelete">
+        <p>
+            <label for="id">ID :</label>
+            {# name="id" : clé récupérée avec request.form dans app.py (slide 132). #}
+            <input type="number" id="id" name="id" min="1" required>
+        </p>
+
+        <button type="submit" class="btn btn-bleu">Supprimer</button>
+        {# Bouton Annuler : retour à la route "/" (slides 105 à 108). #}
+        <a class="btn btn-bleu" href="/">Annuler</a>
+    </form>
+
+</div>
+</body>
+</html>
